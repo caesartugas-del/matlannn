@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulus Matematika Lanjut Kelas XII - Obsidian & Gold Edition</title>
+  <meta name="description" content="Pembelajaran Terstruktur Kalkulus: Limit & Turunan Fungsi Matematika Tingkat Lanjut Kelas 12. Materi, Contoh Soal, dan Kuis Interaktif.">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Cinzel Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for Premium Math Typesetting -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <!-- Application Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Subtle Ambient Warm Lighting (No Neon) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-top-light"></div>
+    <div class="ambient-side-light"></div>
+  </div>
+  <div class="texture-overlay" aria-hidden="true"></div>
+
+  <!-- Main Application Container -->
+  <div class="app-container">
+
+    <!-- Sticky Frosted Header -->
+    <header class="header-bar">
+      <div class="brand-block">
+        <div class="brand-crest">
+          <span>∫</span>
+        </div>
+        <div class="brand-titles">
+          <h1>KALKULUS LANJUT XII</h1>
+          <p>Materi • Contoh Soal • Kuis Latihan</p>
+        </div>
+      </div>
+
+      <!-- Navigation Pill Switcher -->
+      <nav class="nav-pills-cluster" aria-label="Navigasi Materi">
+        <button class="nav-pill-btn active" data-tab="study" onclick="switchTab('study')">
+          <span>📜</span> Materi & Contoh Soal
+        </button>
+        <button class="nav-pill-btn" data-tab="quiz" onclick="switchTab('quiz')">
+          <span>⚡</span> Kuis Latihan (20 Soal)
+        </button>
+        <button class="nav-pill-btn" data-tab="formulas" onclick="switchTab('formulas')">
+          <span>📐</span> Teorema & Rumus Emas
+        </button>
+      </nav>
+
+      <!-- Utility Tools -->
+      <div class="header-tools">
+        <button class="action-circle-btn" id="btn-sound-toggle" onclick="toggleSound()" title="Efek Suara Aktif/Mati" aria-label="Pengaturan Suara">
+          🔔
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Card Banner -->
+    <section class="hero-slate-card">
+      <div class="hero-content">
+        <h2>Masteri Kalkulus: Limit & Turunan Fungsi Aljabar & Trigonometri</h2>
+        <p>
+          Disusun secara bertahap dan sistematis sesuai kisi-kisi resmi Matematika Tingkat Lanjut Kelas XII. 
+          Setiap indikator menyajikan <strong>1. Materi & Konsep Dasar</strong>, dilanjutkan <strong>2. Contoh Soal & Pembahasan Terperinci</strong>, dan diakhiri dengan <strong>3. Latihan Kuis Sejenis</strong> untuk menguji daya nalar serta kecepatan berhitung Anda.
+        </p>
+        <div class="hero-stats-row">
+          <div class="hero-stat-badge"><span class="gold-dot"></span> 20 Kisi-Kisi Terstruktur</div>
+          <div class="hero-stat-badge"><span class="gold-dot"></span> Materi Teori Mendalam</div>
+          <div class="hero-stat-badge"><span class="gold-dot"></span> Contoh Soal Langkah demi Langkah</div>
+          <div class="hero-stat-badge"><span class="gold-dot"></span> 20 Soal Kuis Interaktif Pilihan Ganda</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls (Active for Study Tab) -->
+    <div class="filter-bar" id="study-filter-bar">
+      <div class="search-field-box">
+        <span class="search-icon-symbol">🔍</span>
+        <input type="text" id="search-input-field" class="slate-search-input" placeholder="Cari konsep, rumus, trigonometri, aturan rantai...">
+      </div>
+
+      <div class="category-chips-list" role="group" aria-label="Filter Bab Materi">
+        <button class="category-chip active" data-cat="all" onclick="setCategoryFilter('all')">
+          Semua (20)
+        </button>
+        <button class="category-chip" data-cat="limit-aljabar" onclick="setCategoryFilter('limit-aljabar')">
+          Limit Aljabar (1-5)
+        </button>
+        <button class="category-chip" data-cat="limit-takhingga" onclick="setCategoryFilter('limit-takhingga')">
+          Limit Tak Hingga (6-8)
+        </button>
+        <button class="category-chip" data-cat="limit-trigonometri" onclick="setCategoryFilter('limit-trigonometri')">
+          Limit Trigonometri (9-11)
+        </button>
+        <button class="category-chip" data-cat="turunan-aljabar" onclick="setCategoryFilter('turunan-aljabar')">
+          Turunan Aljabar (12-17)
+        </button>
+        <button class="category-chip" data-cat="turunan-trig-aplikasi" onclick="setCategoryFilter('turunan-trig-aplikasi')">
+          Turunan Trig & Ekstrem (18-20)
+        </button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: STUDY CARDS CONTAINER -->
+    <main id="view-study">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem;">
+        <h2 style="font-size: 1.2rem; font-weight: 700; color: #ffffff;">
+          Daftar Materi Pembelajaran & Contoh Soal
+        </h2>
+        <span id="study-count-indicator" style="font-size: 0.85rem; color: var(--gold-muted); font-weight: 600;">20 Materi Ditampilkan</span>
+      </div>
+
+      <div class="study-card-list" id="study-cards-container">
+        <!-- Injected via renderStudyCards() in app.js -->
+      </div>
+    </main>
+
+    <!-- VIEW 2: INTERACTIVE QUIZ CONTAINER -->
+    <section id="view-quiz" style="display: none;">
+      <!-- Top Quiz Bar -->
+      <div class="quiz-top-controls">
+        <div class="mode-switcher-group">
+          <button class="mode-toggle-btn active" data-mode="practice" onclick="setQuizMode('practice')">
+            🎯 Mode Latihan (Umpan Balik Instan)
+          </button>
+          <button class="mode-toggle-btn" data-mode="exam" onclick="setQuizMode('exam')">
+            ⏱️ Simulasi Ujian (Timer 45 Menit)
+          </button>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;">
+          <div class="progress-pill-box">
+            <span>📝</span>
+            <span id="quiz-progress-text">0 / 20 Terjawab</span>
+          </div>
+
+          <div class="timer-pill-box" id="quiz-timer-box" style="display: none;">
+            <span id="quiz-timer-text">⏱️ 45:00</span>
+          </div>
+
+          <button class="elegant-btn elegant-btn-gold" id="quiz-submit-btn" onclick="submitExam()" style="display: none; padding: 0.5rem 1.2rem; font-size: 0.85rem;">
+            📑 Kumpulkan Ujian
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Grid -->
+      <div class="quiz-layout-grid">
+        <!-- Left: Active Question Card -->
+        <div class="quiz-main-card" id="quiz-main-card">
+          <div class="quiz-meta-row">
+            <div class="quiz-number-title">
+              <span id="quiz-num-display">Soal 1 dari 20</span>
+            </div>
+            <span class="category-tag-badge" id="quiz-cat-badge">Limit Aljabar</span>
+          </div>
+
+          <!-- Question Body -->
+          <div class="quiz-prompt-text" id="quiz-prompt-text">
+            Memuat pertanyaan kuis...
+          </div>
+
+          <!-- 5 Options Stack (A-E) -->
+          <div class="options-stack" id="quiz-options-wrapper">
+            <!-- Injected via renderQuizQuestion() -->
+          </div>
+
+          <!-- Hint Box -->
+          <div class="quiz-hint-box" id="quiz-hint-box" style="display: none;"></div>
+
+          <!-- Feedback Box -->
+          <div class="quiz-feedback-box" id="quiz-feedback-box" style="display: none;"></div>
+
+          <!-- Bottom Action Buttons -->
+          <div class="quiz-controls-row">
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="elegant-btn" onclick="toggleHint()" title="Buka petunjuk pengerjaan">
+                💡 Petunjuk
+              </button>
+              <button class="elegant-btn elegant-btn-flag" id="btn-quiz-flag" onclick="toggleFlag()" title="Tandai untuk diperiksa kembali">
+                🏳️ Tandai Ragu-ragu
+              </button>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem;">
+              <button class="elegant-btn" id="btn-quiz-prev" onclick="navigateQuiz(-1)">
+                ⬅️ Sebelumnya
+              </button>
+              <button class="elegant-btn elegant-btn-gold" id="btn-quiz-next" onclick="navigateQuiz(1)">
+                Berikutnya ➡️
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: 1-20 Question Numbers Grid -->
+        <aside class="quiz-sidebar-panel">
+          <div class="sidebar-heading">
+            <span>Daftar Nomor Soal</span>
+            <span style="font-size: 0.78rem; color: var(--gold-muted); font-weight: normal;">Pilih Nomor</span>
+          </div>
+
+          <div class="nav-numbers-grid" id="nav-numbers-grid">
+            <!-- 20 Buttons injected via renderQuizGrid() -->
+          </div>
+
+          <div class="legend-block">
+            <div class="legend-row">
+              <span class="legend-box-marker" style="background: var(--gold-primary);"></span>
+              <span>Soal Aktif Saat Ini</span>
+            </div>
+            <div class="legend-row">
+              <span class="legend-box-marker" style="background: var(--color-correct);"></span>
+              <span>Jawaban Benar (Mode Latihan)</span>
+            </div>
+            <div class="legend-row">
+              <span class="legend-box-marker" style="background: var(--color-incorrect);"></span>
+              <span>Jawaban Kurang Tepat</span>
+            </div>
+            <div class="legend-row">
+              <span class="legend-box-marker" style="background: var(--color-flagged);"></span>
+              <span>Ditandai Ragu-ragu (Titik Oranye)</span>
+            </div>
+          </div>
+
+          <div style="margin-top: 0.4rem;">
+            <button class="elegant-btn" style="width: 100%; justify-content: center; font-size: 0.84rem;" onclick="resetQuiz()">
+              🔄 Reset Kuis Latihan
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: FORMULA CHEAT SHEET CONTAINER -->
+    <section id="view-formulas" style="display: none;">
+      <div style="margin-bottom: 1.4rem;">
+        <h2 style="font-size: 1.35rem; font-weight: 700; color: #ffffff;">
+          Kompilasi Teorema, Aturan & Rumus Emas Kalkulus
+        </h2>
+        <p style="color: var(--text-secondary); font-size: 0.92rem;">
+          Gunakan rangkuman rumus berikut sebagai referensi teoretis sebelum dan sesudah mengerjakan kuis latihan.
+        </p>
+      </div>
+
+      <div class="formula-sheet-wrapper" id="formula-sheet-container">
+        <!-- Injected via renderFormulaSheet() -->
+      </div>
+    </section>
+
+  </div> <!-- End App Container -->
+
+  <!-- MODAL: HASIL EVALUASI RAPOR NILAI -->
+  <div class="modal-backdrop" id="score-modal-overlay">
+    <div class="score-slate-modal">
+      <div class="score-emblem">
+        <span class="score-val" id="modal-score-val">85</span>
+        <span class="score-max">/ 100</span>
+      </div>
+
+      <h3 class="grade-title" id="modal-grade-title">Istimewa!</h3>
+      <p class="grade-desc" id="modal-grade-desc">Pemahaman Anda pada kalkulus limit dan turunan sangat memuaskan.</p>
+
+      <div class="metrics-trio">
+        <div class="metric-pill">
+          <div class="metric-num" id="modal-metric-correct" style="color: var(--color-correct);">0</div>
+          <div class="metric-tag">Benar</div>
+        </div>
+        <div class="metric-pill">
+          <div class="metric-num" id="modal-metric-incorrect" style="color: var(--color-incorrect);">0</div>
+          <div class="metric-tag">Salah</div>
+        </div>
+        <div class="metric-pill">
+          <div class="metric-num" id="modal-metric-unanswered" style="color: var(--text-muted);">0</div>
+          <div class="metric-tag">Kosong</div>
+        </div>
+      </div>
+
+      <!-- Category performance bars -->
+      <div id="modal-category-breakdown" style="text-align: left; margin-bottom: 1.8rem;"></div>
+
+      <div class="modal-actions-cluster">
+        <button class="elegant-btn elegant-btn-gold" onclick="closeModal()">
+          🔍 Periksa Jawaban
+        </button>
+        <button class="elegant-btn" onclick="resetQuiz()">
+          🔄 Ulangi Ujian
+        </button>
+        <button class="elegant-btn" onclick="closeModal(); switchTab('study');">
+          📖 Kembali ke Materi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
